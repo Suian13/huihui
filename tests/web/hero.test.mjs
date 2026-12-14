@@ -18,6 +18,10 @@ function harness({ reduced = false, fine = true } = {}) {
     };
   };
   const hero=make(), visual=make(), target=make(), year=make(), root=make(), stage=make(), toggle=make(), state=make();
+  const cycle=make(), hint={...make(),textContent:"轻点人物或标签，切换光效"};
+  const traits=["echo","stars","tea"].map(scene=>({...make(),dataset:{scene,caption:scene+" caption"}}));
+  visual.querySelectorAll=s=>s==="[data-scene]"?traits:[];
+  visual.querySelector=s=>({"[data-cycle]":cycle,"[data-scene-hint]":hint}[s]??null);
   const motion={...make(),matches:reduced}, pointer={...make(),matches:fine};
   const doc={...make(), hidden:false, documentElement:root, getElementById:()=>year,
     querySelector: s=>({"[data-hero]":hero,"[data-hero-visual]":visual,"[data-character-parallax]":target,"[data-character-stage]":stage,"[data-motion-toggle]":toggle,"[data-motion-state]":state}[s]??null)};
@@ -29,7 +33,7 @@ function harness({ reduced = false, fine = true } = {}) {
     IntersectionObserver:class {constructor(cb){observer=cb;} observe(){}},
     Date, Math
   });
-  return {hero,visual,target,doc,motion,pointer,frames,toggle,state,
+  return {hero,visual,target,doc,motion,pointer,frames,toggle,state,cycle,hint,traits,
     move:()=>hero.fire("pointermove",{pointerType:"mouse",clientX:380,clientY:100}),
     flush(){for(const [id,cb] of [...frames]){frames.delete(id);cb();}},
     intersection(visible){observer?.([{isIntersecting:visible}]);}
@@ -92,4 +96,30 @@ test("manual effects still respect hidden tab and coarse pointer",()=>{
  assert.equal(h.frames.size,0);
  h.doc.hidden=true;h.doc.fire("visibilitychange");
  assert.ok(h.hero.classes.has("is-paused"));
+});
+
+test("portrait cycles through all effects and restores the original hint",()=>{
+ const h=harness({reduced:true,fine:false});
+ const initial=h.hint.textContent;
+ for(const selected of [...h.traits,null]){
+   h.cycle.fire("click");
+   assert.equal(h.visual.props.get("data-effect"),selected?.dataset.scene??"");
+   assert.equal(h.hint.textContent,selected?.dataset.caption??initial);
+   for(const t of h.traits)assert.equal(t.props.get("aria-pressed"),String(t===selected));
+ }
+ assert.equal(h.toggle.props.get("aria-pressed"),"false");
+ assert.equal(h.frames.size,0);
+});
+test("tags select one effect, remain usable without motion, and toggle off",()=>{
+ const h=harness();
+ h.traits[2].fire("click");
+ assert.equal(h.visual.props.get("data-effect"),"tea");
+ h.toggle.fire("click");
+ assert.equal(h.visual.props.get("data-effect"),"tea");
+ h.traits[1].fire("click");
+ assert.equal(h.traits[2].props.get("aria-pressed"),"false");
+ assert.equal(h.traits[1].props.get("aria-pressed"),"true");
+ h.traits[1].fire("click");
+ assert.equal(h.visual.props.get("data-effect"),"");
+ assert.ok(h.hero.classes.has("motion-disabled"));
 });
