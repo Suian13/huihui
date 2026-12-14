@@ -10,6 +10,28 @@ if (hero && visual && portrait) {
   const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const toggle = document.querySelector("[data-motion-toggle]");
   const state = document.querySelector("[data-motion-state]");
+
+  // Scene selection works with touch and keyboard, even when motion is off.
+  const cycle = visual.querySelector("[data-cycle]");
+  const hint = visual.querySelector("[data-scene-hint]");
+  const traits = [...visual.querySelectorAll("[data-scene]")];
+  if (cycle && hint && traits.length) {
+    const prompt = hint.textContent;
+    let selected = null;
+    const select = button => {
+      selected = button;
+      visual.setAttribute("data-effect", selected?.dataset.scene ?? "");
+      for (const trait of traits) trait.setAttribute("aria-pressed", String(trait === selected));
+      hint.textContent = selected?.dataset.caption ?? prompt;
+    };
+    cycle.addEventListener("click", () => select(traits[traits.indexOf(selected) + 1] ?? null));
+    for (const trait of traits) {
+      trait.addEventListener("click", () => select(selected === trait ? null : trait));
+    }
+    hint.hidden = false;
+    cycle.hidden = false;
+  }
+
   // A deliberate choice overrides the system preference for this visit only.
   let choice = null;
   const motionEnabled = () => choice ?? !motion.matches;

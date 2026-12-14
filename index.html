@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=portrait-scenes">
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -54,17 +54,49 @@
         <div class="hero-character-stage">
           <div class="hero-character-parallax" data-character-parallax>
             <div class="hero-character-float">
+              <svg class="portrait-art" viewBox="0 0 400 500" aria-hidden="true">
+                <g class="echo">
+                  <ellipse cx="200" cy="180" rx="172" ry="140" transform="rotate(-28 200 180)"/>
+                  <ellipse cx="200" cy="180" rx="184" ry="149" transform="rotate(-28 200 180)"/>
+                  <ellipse cx="200" cy="180" rx="196" ry="158" transform="rotate(-28 200 180)"/>
+                </g>
+                <g class="stars">
+                  <path pathLength="1" d="M14 212 84 164 65 87 119 38 148 60 M250 72 316 123 350 69 384 59 366 177 304 228"/>
+                  <circle cx="14" cy="212" r="2"/><circle cx="84" cy="164" r="3"/><circle cx="65" cy="87" r="3.5"/>
+                  <circle cx="119" cy="38" r="2.5"/><circle cx="148" cy="60" r="1.5"/>
+                  <circle cx="316" cy="123" r="3"/><circle cx="350" cy="69" r="2"/><circle cx="384" cy="59" r="3"/>
+                  <circle cx="366" cy="177" r="2.5"/><circle cx="304" cy="228" r="2"/>
+                </g>
+              </svg>
               <img class="hero-character" src="media/hero-character.webp" alt="长发女孩穿着粉色毛衣，双手捧着一杯饮品的手绘插画" width="957" height="1206" decoding="async" fetchpriority="high" draggable="false">
+              <svg class="portrait-art steam" viewBox="0 0 400 500" aria-hidden="true">
+                <path d="M175 346 C191 321 151 320 171 296"/>
+                <path d="M196 341 C220 314 168 307 201 276"/>
+                <path d="M217 345 C240 325 203 320 222 300"/>
+              </svg>
             </div>
           </div>
+          <button class="portrait-cycle" type="button" data-cycle aria-label="切换人物光效" aria-describedby="scene-hint" hidden></button>
         </div>
         <ul class="hero-traits" aria-label="个性标签">
-          <li class="hero-trait">INFJ</li>
-          <li class="hero-trait">摩羯座</li>
-          <li class="hero-trait">爱喝奶茶</li>
+          <li class="hero-trait">
+            <button type="button" data-scene="echo" data-caption="INFJ · 紫色涟漪" aria-pressed="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><circle cx="10" cy="10" r="7"/></svg>INFJ
+            </button>
+          </li>
+          <li class="hero-trait">
+            <button type="button" data-scene="stars" data-caption="摩羯座 · 星光连线" aria-pressed="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 3 1.7 5.3L15 10l-5.3 1.7L8 17l-1.7-5.3L1 10l5.3-1.7ZM16 1v5m-2.5-2.5h5"/></svg>摩羯座
+            </button>
+          </li>
+          <li class="hero-trait">
+            <button type="button" data-scene="tea" data-caption="爱喝奶茶 · 暖茶时光" aria-pressed="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h12v5a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5Zm12 1h1a3 3 0 1 1 0 6h-1M6 4V2m4 2V2"/></svg>爱喝奶茶
+            </button>
+          </li>
         </ul>
         <div class="hero-signature">
-          <div class="card-name">Huihui</div>
+          <div class="card-name">Huihui <span id="scene-hint" data-scene-hint role="status" hidden>轻点人物或标签，切换光效</span></div>
           <div class="card-role">Developer · Builder · Explorer</div>
         </div>
       </div>
@@ -173,6 +205,6 @@
     <span>Built with HTML · CSS · JavaScript</span>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=portrait-scenes"></script>
 </body>
 </html>
